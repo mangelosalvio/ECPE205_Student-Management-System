@@ -25,6 +25,9 @@ public class AddStudentPanel extends JPanel {
   private JTextField nameField;
   private JTextField ageField;
   private JTextField emailField;
+  private JTextField courseField;
+  private JTextField yearlevel;
+  private JTextField contactNumber;
 
   public AddStudentPanel() {
     setLayout(new BorderLayout());
@@ -86,6 +89,19 @@ public class AddStudentPanel extends JPanel {
       gbc.weightx = 1.0;
       emailField = new JTextField(20);
       formPanel.add(emailField, gbc);
+
+      // course
+      gbc.gridx = 0;
+      gbc.gridy = 4;
+      gbc.weightx = 0;
+      formPanel.add(new JLabel("Course:"), gbc);
+      gbc.gridx = 1;
+      gbc.gridy = 4;
+      gbc.weightx = 1.0;
+      emailField = new JTextField(20);
+      formPanel.add(courseField, gbc);
+
+
 
 
     // Button panel
