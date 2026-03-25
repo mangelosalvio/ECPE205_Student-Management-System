@@ -26,8 +26,8 @@ public class AddStudentPanel extends JPanel {
   private JTextField ageField;
   private JTextField emailField;
   private JTextField courseField;
-  private JTextField yearlevel;
-  private JTextField contactNumber;
+  private JTextField yearlevelField;
+  private JTextField contactNumberField;
 
   public AddStudentPanel() {
     setLayout(new BorderLayout());
@@ -101,10 +101,35 @@ public class AddStudentPanel extends JPanel {
       emailField = new JTextField(20);
       formPanel.add(courseField, gbc);
 
+      // yearlevel
+      gbc.gridx = 0;
+      gbc.gridy = 5;
+      gbc.weightx = 0;
+      formPanel.add(new JLabel("Yearl Level:"), gbc);
+      gbc.gridx = 1;
+      gbc.gridy = 5;
+      gbc.weightx = 1.0;
+      emailField = new JTextField(20);
+      formPanel.add(yearlevelField, gbc);
+
+      add(formPanel, BorderLayout.CENTER);
+
+      // yearlevel
+      gbc.gridx = 0;
+      gbc.gridy = 6;
+      gbc.weightx = 0;
+      formPanel.add(new JLabel("Yearl Level:"), gbc);
+      gbc.gridx = 1;
+      gbc.gridy = 6;
+      gbc.weightx = 1.0;
+      emailField = new JTextField(20);
+      formPanel.add(contactNumberField, gbc);
+
+      add(formPanel, BorderLayout.CENTER);
 
 
 
-    // Button panel
+      // Button panel
     JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
     buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 0, 20, 0));
 
@@ -123,9 +148,13 @@ public class AddStudentPanel extends JPanel {
     String id = idField.getText().trim();
     String name = nameField.getText().trim();
     String ageText = ageField.getText().trim();
+    String email = emailField.getText().trim();
+    String course = courseField.getText().trim();
+    String yearLevel = yearlevelField.getText().trim();
+    String contactNumber = contactNumberField.getText().trim();
 
     // Basic validation
-    if (id.isEmpty() || name.isEmpty() || ageText.isEmpty()) {
+    if (id.isEmpty() || name.isEmpty() || ageText.isEmpty() || email.isEmpty() || course.isEmpty() || yearLevel.isEmpty() || contactNumber.isEmpty()) {
       JOptionPane.showMessageDialog(this,
           "Please fill in all fields.", "Validation Error", JOptionPane.WARNING_MESSAGE);
       return;
@@ -147,7 +176,7 @@ public class AddStudentPanel extends JPanel {
       return;
     }
 
-    DataStore.getInstance().addStudent(new Student(id, name, age));
+    DataStore.getInstance().addStudent(new Student(id, name, age, email, course, yearLevel, contactNumber));
     JOptionPane.showMessageDialog(this,
         "Student added successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
     clearFields();
