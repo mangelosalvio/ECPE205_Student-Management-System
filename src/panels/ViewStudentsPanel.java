@@ -27,7 +27,7 @@ public class ViewStudentsPanel extends JPanel {
 
   public ViewStudentsPanel() {
     setLayout(new BorderLayout());
-
+//test
     // Title
     JLabel title = new JLabel("All Students", SwingConstants.CENTER);
     title.setFont(new Font("Arial", Font.BOLD, 24));
