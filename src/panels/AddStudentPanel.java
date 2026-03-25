@@ -96,7 +96,7 @@ public class AddStudentPanel extends JPanel {
       gbc.weightx = 0;
       formPanel.add(new JLabel("Course:"), gbc);
       gbc.gridx = 1;
-      gbc.gridy = 4;//4
+      gbc.gridy = 4;
       gbc.weightx = 1.0;
       emailField = new JTextField(20);
       formPanel.add(courseField, gbc);
