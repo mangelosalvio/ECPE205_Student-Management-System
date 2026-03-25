@@ -5,7 +5,10 @@ import model.Student;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
+import javax.swing.table.TableRowSorter;
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -24,6 +27,7 @@ import java.util.List;
 public class ViewStudentsPanel extends JPanel {
   private DefaultTableModel tableModel;
   private JTable table;
+  private JLabel emptyLabel;
 
   public ViewStudentsPanel() {
     setLayout(new BorderLayout());
@@ -35,20 +39,28 @@ public class ViewStudentsPanel extends JPanel {
     add(title, BorderLayout.NORTH);
 
     // Table
-    String[] columns = { "Student ID", "Name", "Age" };
+    String[] columns = { "Student ID", "Name", "Age", "Email", "Course", "YearLevel", "ContactNumber"};
     tableModel = new DefaultTableModel(columns, 0) {
       @Override
       public boolean isCellEditable(int row, int column) {
         return false; // Read-only table
       }
+
     };
     table = new JTable(tableModel);
     table.setRowHeight(25);
-    table.getTableHeader().setReorderingAllowed(false);
+    table.setAutoCreateRowSorter(true);
+
+    table.setSelectionBackground(new Color(184, 207, 229));
+    table.setGridColor(Color.GRAY);
+    table.setForeground(Color.WHITE);
+    table.setBackground(Color.DARK_GRAY);
+    table.setSelectionForeground(Color.BLACK);
 
     JScrollPane scrollPane = new JScrollPane(table);
     scrollPane.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
     add(scrollPane, BorderLayout.CENTER);
+
 
     // Refresh button
     JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
@@ -65,8 +77,40 @@ public class ViewStudentsPanel extends JPanel {
   private void loadData() {
     tableModel.setRowCount(0); // Clear table
     List<Student> students = DataStore.getInstance().getAllStudents();
+
+      if (students.isEmpty()) {
+          JOptionPane.showMessageDialog(this, "No records found");
+      return;
+    }
+
+
     for (Student s : students) {
       tableModel.addRow(s.toTableRow());
     }
+
   }
+
+    int noOfClicks = 1;
+    public void arrange(){
+
+        TableRowSorter<TableModel> sorter = new TableRowSorter<>(table.getModel());
+        table.setRowSorter(sorter);
+        List<RowSorter.SortKey> sortKeys = new ArrayList<>();
+
+        int columnIndexToSort = 1;
+        if (noOfClicks%2==0){
+
+            sortKeys.add(new RowSorter.SortKey(columnIndexToSort,   SortOrder.ASCENDING));
+
+        }else{
+            sortKeys.add(new RowSorter.SortKey(columnIndexToSort, SortOrder.DESCENDING));
+        }
+        ++noOfClicks;
+
+
+        sorter.setSortKeys(sortKeys);
+        sorter.sort();
+
+    }
+
 }
