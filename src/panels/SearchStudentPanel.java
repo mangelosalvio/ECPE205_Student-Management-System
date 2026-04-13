@@ -24,6 +24,9 @@ import java.util.ArrayList;
 public class SearchStudentPanel extends JPanel {
   private JTextField searchField;
   private JTextArea resultArea;
+  private JTable table;
+//  private JTable resultTable;
+
 
   public SearchStudentPanel() {
     setLayout(new BorderLayout());
@@ -38,7 +41,7 @@ public class SearchStudentPanel extends JPanel {
     JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
     searchPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
 
-    searchPanel.add(new JLabel("Search by ID or Name:"));
+    searchPanel.add(new JLabel("Search by ID, name,  course:"));
     searchField = new JTextField(20);
     searchPanel.add(searchField);
 
@@ -46,7 +49,7 @@ public class SearchStudentPanel extends JPanel {
     searchBtn.addActionListener(e -> performSearch());
     searchPanel.add(searchBtn);
 
-    JButton clearBtn = new JButton("Clear");
+    JButton clearBtn = new JButton("Clear Search");
     clearBtn.addActionListener(e -> {
       searchField.setText("");
       resultArea.setText("");
@@ -56,6 +59,7 @@ public class SearchStudentPanel extends JPanel {
     add(searchPanel, BorderLayout.NORTH);
 
     // Results area
+
     JPanel resultsWrapper = new JPanel(new BorderLayout());
     resultsWrapper.setBorder(BorderFactory.createEmptyBorder(10, 20, 20, 20));
 
@@ -63,9 +67,10 @@ public class SearchStudentPanel extends JPanel {
     resultsLabel.setFont(new Font("Arial", Font.BOLD, 14));
     resultsWrapper.add(resultsLabel, BorderLayout.NORTH);
 
+
     resultArea = new JTextArea();
     resultArea.setEditable(false);
-    resultArea.setFont(new Font("Monospaced", Font.PLAIN, 14));
+    resultArea.setFont(new Font("Monospaced", Font.PLAIN,14));
     JScrollPane scrollPane = new JScrollPane(resultArea);
     resultsWrapper.add(scrollPane, BorderLayout.CENTER);
 
@@ -86,13 +91,18 @@ public class SearchStudentPanel extends JPanel {
 
     for (Student s : allStudents) {
       if (s.getId().toLowerCase().contains(query)
-          || s.getName().toLowerCase().contains(query)) {
+          || s.getName().toLowerCase().contains(query)
+              || String.valueOf(s.getAge()).contains(query)
+              || s.getEmail().toLowerCase().contains(query)
+              || s.getCourse().toLowerCase().contains(query)
+              || s.getYearLevel().toLowerCase().contains(query)
+              || s.getContactNumber().toLowerCase().contains(query)) {
         results.add(s);
       }
     }
 
     if (results.isEmpty()) {
-      resultArea.setText("No students found matching: \"" + searchField.getText().trim() + "\"");
+      resultArea.setText("no results are found: \"" + searchField.getText().trim() + "\"");
     } else {
       StringBuilder sb = new StringBuilder();
       sb.append(String.format("%-15s %-25s %-5s%n", "ID", "Name", "Age"));

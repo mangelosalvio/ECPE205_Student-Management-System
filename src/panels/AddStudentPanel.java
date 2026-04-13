@@ -1,18 +1,18 @@
 package panels;
-
+//new
 import model.DataStore;
 import model.Student;
 
 import javax.swing.*;
 import java.awt.*;
-
+//changes
 /**
  * Panel for adding a new student.
  * 
  * ASSIGNED TO: Student 3 (Add Student Feature Owner)
  * 
  * TODO for Student 3:
- * - Add more input fields matching the Student model (email, course, etc.)
+ * - Add more input fields matching the Student model (email, course, etc.) DONE
  * - Add input validation (e.g., ID not empty, age is a number, no duplicate
  * IDs)
  * - Show success/error messages using JOptionPane
@@ -24,7 +24,10 @@ public class AddStudentPanel extends JPanel {
   private JTextField idField;
   private JTextField nameField;
   private JTextField ageField;
-
+  private JTextField emailField;
+  private JTextField courseField;
+  private JTextField yearLevelField;
+  private JTextField contactNumberField;
   public AddStudentPanel() {
     setLayout(new BorderLayout());
 
@@ -75,17 +78,65 @@ public class AddStudentPanel extends JPanel {
 
     add(formPanel, BorderLayout.CENTER);
 
+      // email
+      gbc.gridx = 0;
+      gbc.gridy = 3;
+      gbc.weightx = 0;
+      formPanel.add(new JLabel("Email:"), gbc);
+      gbc.gridx = 1;
+      gbc.gridy = 3;
+      gbc.weightx = 1.0;
+      emailField = new JTextField(20);
+      formPanel.add(emailField, gbc);
+
+      // course
+      gbc.gridx = 0;
+      gbc.gridy = 4;
+      gbc.weightx = 0;
+      formPanel.add(new JLabel("Course:"), gbc);
+      gbc.gridx = 1;
+      gbc.gridy = 4;
+      gbc.weightx = 1.0;
+      courseField = new JTextField(20);
+      formPanel.add(courseField, gbc);
+
+      // yearLevel
+      gbc.gridx = 0;
+      gbc.gridy = 5;
+      gbc.weightx = 0;
+      formPanel.add(new JLabel("Year Level:"), gbc);
+      gbc.gridx = 1;
+      gbc.gridy = 5;
+      gbc.weightx = 1.0;
+      yearLevelField = new JTextField(20);
+      formPanel.add(yearLevelField, gbc);
+
+      // contactNumber
+      gbc.gridx = 0;
+      gbc.gridy = 6;
+      gbc.weightx = 0;
+      formPanel.add(new JLabel("Contact Number:"), gbc);
+      gbc.gridx = 1;
+      gbc.gridy = 6;
+      gbc.weightx = 1.0;
+      contactNumberField = new JTextField(20);
+      formPanel.add(contactNumberField, gbc);
+
     // Button panel
     JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
     buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 0, 20, 0));
 
-    JButton addBtn = new JButton("Add Student");
+    JButton addBtn =  new JButton("Add Student");
     addBtn.addActionListener(e -> addStudent());
     buttonPanel.add(addBtn);
 
     JButton clearBtn = new JButton("Clear");
     clearBtn.addActionListener(e -> clearFields());
     buttonPanel.add(clearBtn);
+
+    JButton addRst = new JButton("Reset");
+    addRst.addActionListener(e -> clearFields());
+    buttonPanel.add(addRst);
 
     add(buttonPanel, BorderLayout.SOUTH);
   }
@@ -94,9 +145,14 @@ public class AddStudentPanel extends JPanel {
     String id = idField.getText().trim();
     String name = nameField.getText().trim();
     String ageText = ageField.getText().trim();
+    String email = emailField.getText().trim();
+    String course = courseField.getText().trim();
+    String yearLevel = yearLevelField.getText().trim();
+    String contactNumber = contactNumberField.getText().trim();
+
 
     // Basic validation
-    if (id.isEmpty() || name.isEmpty() || ageText.isEmpty()) {
+    if (id.isEmpty() || name.isEmpty() || ageText.isEmpty()|| email.isEmpty()|| course.isEmpty()|| yearLevel.isEmpty()|| contactNumber.isEmpty()) {
       JOptionPane.showMessageDialog(this,
           "Please fill in all fields.", "Validation Error", JOptionPane.WARNING_MESSAGE);
       return;
@@ -118,7 +174,7 @@ public class AddStudentPanel extends JPanel {
       return;
     }
 
-    DataStore.getInstance().addStudent(new Student(id, name, age));
+    DataStore.getInstance().addStudent(new Student(id, name, age, email, course, yearLevel, contactNumber));
     JOptionPane.showMessageDialog(this,
         "Student added successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
     clearFields();
@@ -128,5 +184,9 @@ public class AddStudentPanel extends JPanel {
     idField.setText("");
     nameField.setText("");
     ageField.setText("");
+    emailField.setText("");
+    courseField.setText("");
+    yearLevelField.setText("");
+    contactNumberField.setText("");
   }
 }
